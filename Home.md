@@ -9,5 +9,7 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 
 
 # Todo/Ideas
-* Use 3D printed platform
-* Use Traxx 1/10 RC car platform (e.g., [Traxxas Rustler 1/10](https://www.amazon.com/dp/B06XKD9P4J/ref=psdc_166587011_t2_B01DU474EC))
+* Use 3D printed platform to mount components.
+* Use Intel Up board (x86), instead of PI3. (This could eliminate the need for the motor hat.)
+* Use [Traxxas Rustler 1/10](https://www.amazon.com/dp/B06XKD9P4J/ref=psdc_166587011_t2_B01DU474EC). (This could eliminate the need to use HobbyWing ESC)
+
