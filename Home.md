@@ -6,7 +6,7 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 * HobbyWing QUICRUN 1060 Brushed ESC, $20
 * Battery pack (for Pi3), $6
 * Playstation 3 Eye (webcam), $5
-
+* MPU-6050 3 axis gyro + accelerometer. $5
 
 # Todo/Ideas
 * Use 3D printed platform to mount components.
