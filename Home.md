@@ -32,9 +32,11 @@ The basic usage of the 'picar-kbd.py' is as follows:
 
 You can control and access the picar, including the real-time camera video stream. 
 
-    $ [FIXME] should be nothing todo 
+    $ roslaunch picar_base picar_base.launch
 
-Open a web browser on your pc and access http://devboard-picar-wifi:8080
+Open a web browser on your PC and access http://devboard-picar-wifi:8080
+
+To open the video stream only, access http://devboard-picar-wifi:8080/?action=stream
 
 # Todo/Ideas
 * Use 3D printed platform to mount components.
