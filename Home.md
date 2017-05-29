@@ -8,6 +8,29 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 * Playstation 3 Eye (webcam), $5
 * MPU-6050 3 axis gyro + accelerometer. $5
 
+# Run
+
+## Basic control w/o ROS
+
+You can run the following simple test program to check whether both the steering (left/right) and throttle motors work.
+
+    $ sudo ./servod
+      --> launch Pi3's pwm driver (wiringPi) to control the throttle motor. 
+    $ sudo ./picar-kbd.py
+      --> manual control program. 
+
+The basic usage of the 'picar-kbd.py' is as follows:
+
+* 'j' : left by one step
+* 'k' : right by one step
+* 'a' : increase the throttle.
+* 'z' : decrease the throttle (negative: backward)
+* 's' : stop
+ 
+## Basic control w/ ROS and the web interface (w/ video streaming)
+
+
+
 # Todo/Ideas
 * Use 3D printed platform to mount components.
 * Use Intel Up board (x86), instead of PI3. (This could eliminate the need for the motor hat.)
