@@ -10,7 +10,7 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 
 # Run
 
-## Basic control w/o ROS
+## Basic control (w/o ROS)
 
 You can run the following simple test program to check whether both the steering (left/right) and throttle motors work.
 
@@ -27,8 +27,7 @@ The basic usage of the 'picar-kbd.py' is as follows:
 * 'z' : decrease the throttle (negative: backward)
 * 's' : stop
  
-## Basic control w/ ROS and the web interface (w/ video streaming)
-
+## Web-based control and video streaming (w/ ROS)
 
 
 # Todo/Ideas
