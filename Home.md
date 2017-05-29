@@ -26,9 +26,15 @@ The basic usage of the 'picar-kbd.py' is as follows:
 * 'a' : increase the throttle.
 * 'z' : decrease the throttle (negative: backward)
 * 's' : stop
+* 'q' : quit
  
 ## Web-based control and video streaming (w/ ROS)
 
+You can control and access the picar, including the real-time camera video stream. 
+
+    $ [FIXME] should be nothing todo 
+
+Open a web browser on your pc and access http://devboard-picar-wifi:8080
 
 # Todo/Ideas
 * Use 3D printed platform to mount components.
