@@ -15,7 +15,7 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 You can run the following simple test program to check whether both the steering (left/right) and throttle motors work.
 
     $ sudo ./servod
-      --> launch Pi3's pwm driver (wiringPi) to control the throttle motor. 
+      --> launch Pi3's pwm driver to control the throttle motor.  (onetime)
     $ sudo ./picar-kbd.py
       --> manual control program. 
 
@@ -31,12 +31,27 @@ The basic usage of the 'picar-kbd.py' is as follows:
 ## Web-based control and video streaming (w/ ROS)
 
 You can control and access the picar, including the real-time camera video stream. 
+First, launch the ROS nodes by doing the following. 
 
     $ roslaunch picar_base picar_base.launch
 
-Open a web browser on your PC and access http://devboard-picar-wifi:8080
+If things worked, then you should see the following topics
 
-To open the video stream only, access http://devboard-picar-wifi:8080/?action=stream
+    $ rostopic list
+    /cmd_vel
+    /imu
+    /rosout
+    /rosout_agg
+
+The '/cmd_vel' channel is subscribed by the controller (src/motor_driver.py), which generate motor control commands based on the received messages (type: geometry_msgs/Twist). At this point, any controllers that publish Twist messages can be used to control the robot.
+
+For example, you can use the standard keyboard based controller by doing the following.
+
+    $ rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+
+Alternatively, you can use a browser to control the robot by connecting to http://devboard-picar-wifi.ittc.ku.edu:8080 with your browser. 
+
+Lastly, you can open the live video stream through http://devboard-picar-wifi:8080/?action=stream
 
 # Todo/Ideas
 * Use 3D printed platform to mount components.
