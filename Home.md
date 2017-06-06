@@ -8,6 +8,13 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 * Playstation 3 Eye (webcam), $5
 * MPU-6050 3 axis gyro + accelerometer. $5
 
+# Install
+
+We assume ROS kinetic is installed on the system. In addition, the following packages must be installed to function properly.
+
+* ros-kinetic-rosapi
+* ros-kinetic-rosbridge-server
+   
 # Run
 
 ## Basic control (w/o ROS)
