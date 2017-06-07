@@ -12,8 +12,16 @@ Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UG
 
 We assume ROS kinetic is installed on the system. In addition, the following packages must be installed to function properly.
 
-* ros-kinetic-rosapi
-* ros-kinetic-rosbridge-server
+    sudo apt-get install ros-kinetic-rosapi
+    sudo apt-get install ros-kinetic-rosbridge-server
+
+## IMU (MPU 6050/9265)
+
+Wiring: http://blog.bitify.co.uk/2013/11/interfacing-raspberry-pi-and-mpu-6050.html
+
+RTIMULib + rtimulib_ros:
+http://jetsonhacks.com/2015/07/01/bosch-imu-under-ros-on-nvidia-jetson-tk1/
+
    
 # Run
 
