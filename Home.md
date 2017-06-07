@@ -22,7 +22,8 @@ Wiring: http://blog.bitify.co.uk/2013/11/interfacing-raspberry-pi-and-mpu-6050.h
 RTIMULib + rtimulib_ros:
 http://jetsonhacks.com/2015/07/01/bosch-imu-under-ros-on-nvidia-jetson-tk1/
 
-   
+After installing the ros node, make sure that you have i2c kernel driver is loaded and the /dev/i2c-* files are accessible. Lastly, edit catkin_ws/src/rtimulib_ros/config/RTIMULib.ini to set IMUType=0. This is needed to auto-detect the proper IMU type. 
+
 # Run
 
 ## Basic control (w/o ROS)
