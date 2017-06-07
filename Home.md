@@ -69,6 +69,10 @@ Alternatively, you can use a browser to control the robot by connecting to http:
 
 Lastly, you can open the live video stream through http://devboard-picar-wifi:8080/?action=stream
 
+# TIPS
+
+* Autologin: https://ubuntu-mate.community/t/auto-login-to-the-desktop/60
+ 
 # Todo/Ideas
 * Use 3D printed platform to mount components.
 * Use Intel Up board (x86), instead of PI3. (This could eliminate the need for the motor hat.)
