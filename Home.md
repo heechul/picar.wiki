@@ -76,6 +76,7 @@ Lastly, you can open the live video stream through http://devboard-picar-wifi:80
 * Use 3D printed platform to mount components.
 * Use Intel Up board (x86), instead of PI3.
 * Use [Traxxas Rustler 1/10](https://www.amazon.com/dp/B06XKD9P4J/ref=psdc_166587011_t2_B01DU474EC). (This could eliminate the need to use HobbyWing ESC)
+* Use VESC (open-source ESC): http://vedder.se/2015/01/vesc-open-source-esc/
 
 # Misc
 * Autologin: https://ubuntu-mate.community/t/auto-login-to-the-desktop/60
