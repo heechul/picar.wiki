@@ -43,6 +43,7 @@ The basic usage of the 'picar-kbd.py' is as follows:
 * 'z' : decrease the throttle (negative: backward)
 * 's' : stop
 * 'q' : quit
+* 'r' : start/stop recording a video. When the video is stopped, the individual frames are saved as png images in /data/png. The paths to those images and the estimated steering angles are written to /data/data.csv.
  
 ## Web-based control and video streaming (w/ ROS)
 
