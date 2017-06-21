@@ -38,6 +38,10 @@
      * Task 1: No longer exploring/experimenting with deepdrive or universe. Currently working on getting deeptesla to work on the pi.
      * Task 2: Waiting on motor hat and battery pack to finish second picar.
 
+* [James]
+     * Task 1: Working on tf Broadcaster for RViz
+     * Task 2: Converting message publisher into C++
+
 ## Plans for next week
 * [Michael]
      * Task 1: Get all datasets/videos to work with deeptesla.
@@ -47,3 +51,6 @@
      * Task 1: Finish second picar.
      * Task 2: Work with Michael in collecting trainable data sets from the hallways.
      * Task 3: Get deeptesla working and training with our datasets.
+* [James]
+     * Task 1: Publish odometry messages to robot model
+     * Task 2: Determine angle for apply transform broadcaster
