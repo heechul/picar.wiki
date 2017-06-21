@@ -26,3 +26,24 @@
 * [Nick]
      * Task 1: Start testing if the deepdrive-universe model can be trained using the data that Michael collected.
      * Task 2: Setup second Pi and finish second car.
+
+#6/21/2017
+##Last week
+* [Michael]
+     * Task 1: Change data collection to save all videos/data in separate dataset folders.
+     * Task 2: Create a Keras model that is trained with data from all datasets.
+     * Task 3: Train model using deeptesla (currently doesn't work for videos where initial frames don't exist).
+
+* [Nick]
+     * Task 1: No longer exploring/experimenting with deepdrive or universe. Currently working on getting deeptesla to work on the pi.
+     * Task 2: Waiting on motor hat and battery pack to finish second picar.
+
+##Plans for next week
+* [Michael]
+     * Task 1: Get all datasets/videos to work with deeptesla.
+     * Task 2: Get data of car driving around and train the models with that data.
+
+* [Nick]
+     * Task 1: Finish second picar.
+     * Task 2: Work with Michael in collecting trainable data sets from the hallways.
+     * Task 3: Get deeptesla working and training with our datasets.
