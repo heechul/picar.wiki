@@ -43,7 +43,15 @@ The basic usage of the 'picar-kbd.py' is as follows:
 * 'z' : decrease the throttle (negative: backward)
 * 's' : stop
 * 'q' : quit
-* 'r' : start/stop recording a video. When the video is stopped, the individual frames are saved as png images in /data/png. The paths to those images and the estimated steering angles are written to /data/data.csv.
+* 'r' : start/stop recording a video
+* 't' : reset the steering angle to 0. Use this in the case that the wheels aren't centered before starting 'picar-kbd.py'
+
+### Data collection
+
+Data is gathered whenever a video is recorded. During the actual recording, the estimated steering angle is continually collected until the recording finishes. The dataset is saved in a new directory /datasets/dataset# where # is the integer value corresponding to that dataset. Each dataset directory has three main components:
+* A png directory. This contains the png images of each frame from the recorded video. These are used by the Keras model for training.
+* A data.csv file. This contains the local paths to each image from the png directory and the estimated steering angle at that frame. This is used by both deeptesla and the Keras model for training.
+* An out-mencoder.avi video file. This is the recorded video from which the frames in the png directory were extracted. This is used by deeptesla for training.
  
 ## Web-based control and video streaming (w/ ROS)
 
