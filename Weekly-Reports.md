@@ -1,8 +1,6 @@
 # 6/15/2017 
 
 ## Last week 
-* [name] task 1 ...
-* [name] task 2 ...
 
 * [James] 
      * Task 1: Complete a URDF model of the car for simulating in RViz and Gazebo
@@ -15,7 +13,6 @@
      * Task 2: Started build process for second car.
 
 ## Plan for the next week
-* [name] task x
 
 * [James] 
      * Task 1: Complete the joint_state_publisher so that the entire car can move within the RViz simulator
@@ -54,3 +51,4 @@
 * [James]
      * Task 1: Publish odometry messages to robot model
      * Task 2: Determine angle for apply transform broadcaster
+     * Task 3: Update the ROS Tutorial Wiki page
