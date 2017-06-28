@@ -50,5 +50,5 @@
      * Task 3: Get deeptesla working and training with our datasets.
 * [James]
      * Task 1: Publish odometry messages to robot model
-     * Task 2: Determine angle for apply transform broadcaster
+     * Task 2: Determine angle for applying the transform broadcaster
      * Task 3: Update the ROS Tutorial Wiki page
