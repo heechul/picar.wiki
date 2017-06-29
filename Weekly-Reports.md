@@ -52,3 +52,16 @@
      * Task 1: Publish odometry messages to robot model
      * Task 2: Determine angle for applying the transform broadcaster
      * Task 3: Update the ROS Tutorial Wiki page
+
+
+# 6/29/17
+## Last Week
+* [James]
+  * Task 1: Worked on TF angles and Odometry messages for carModel simulation
+  * Task 2: Updated repository wiki for running using carModel simulation
+
+
+## Plans for Next Week
+* [James]
+  * Task 1: Continue working on odometry message publishing
+  * Task 2: Begin work on Gazebo navigation
