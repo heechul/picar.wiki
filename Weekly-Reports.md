@@ -59,9 +59,16 @@
 * [James]
   * Task 1: Worked on TF angles and Odometry messages for carModel simulation
   * Task 2: Updated repository wiki for running using carModel simulation
+* [Michael]
+  * Task 1: Captured initial data from picar and trained a model using it.
+  * Task 2: Used deeptesla to create a visualization of model performance including statistics (error, average error, etc.).
 
 
 ## Plans for Next Week
 * [James]
   * Task 1: Continue working on odometry message publishing
   * Task 2: Begin work on Gazebo navigation
+* [Michael]
+  * Task 1: Collect more extensive training data that can be used to train the model.
+  * Task 2: Modify deeptesla model to optimize performance and, potentially, reduce training time.
+  * Task 3: Get visualization to work on the raspberry pi (currently not able to due to an opencv error).
