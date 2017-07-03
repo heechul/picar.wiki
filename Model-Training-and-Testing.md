@@ -1,6 +1,6 @@
 ## Model Training
 For training the model, we use deeptesla (website and github links can be found on the main wiki page).
-####Selecting Data
+#### Selecting Data
 If not correct, the path used for accessing the datasets can be changed in the params.py file:
 
     $ data_dir = ... #Replace ... with the path to the datasets directory
@@ -24,7 +24,7 @@ Every 100 training steps, the model is saved as a ckpt file which can be found i
 
 ## Model Testing
 A visualization of model performance is also possible with deeptesla (Note: OpenCV 3+ is required for this).
-####Selecting videos
+#### Selecting videos
 Similar to training the model, the specific videos that will be used to test the model must be selected first. This can be done in the run.py file by modifying the line:
 
      $ epoch_ids = [...] #Replace ... with dataset numbers
