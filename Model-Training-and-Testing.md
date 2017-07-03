@@ -4,15 +4,15 @@ For training the model, we use deeptesla (website and github links can be found 
 If not correct, the path used for accessing the datasets can be changed in the params.py file:
 
     $ data_dir = ... #Replace ... with the path to the datasets directory
-If the path is correct, this step can be ignored.
-This must also be done for the maximum steering angle of the car:
+This must also be done for the maximum steering angle of the car to ensure all values are accurate:
     
     $ maxAngle = _ #Replace _ with the maximum steering angle
-This ensures that all values are accurate for the car being tested.
+
+If either or both of these are already correct, these steps can be ignored.
 
 The datasets that are used for training and validation can also be set in the params.py file, specifically:
 
-     $ epochs['train'] = [...] #Replace ... with dataset numbers
+     $ epochs['train'] = [...] #Replace ... with dataset numbers 
      $ epochs['val'] = [...] #Replace ... with dataset numbers
 
 Once the data is set, the model can be trained by running:
