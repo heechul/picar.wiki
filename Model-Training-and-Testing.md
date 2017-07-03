@@ -1,5 +1,5 @@
 ## Model Training
-For training the model, we use deeptesla (website and github links can be found on the main wiki page).
+For training the model, we use deeptesla (github link can be found on the main wiki page).
 #### Selecting Data
 If not correct, the path used for accessing the datasets can be changed in the params.py file:
 
