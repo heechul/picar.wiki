@@ -72,3 +72,13 @@
   * Task 1: Collect more extensive training data that can be used to train the model.
   * Task 2: Modify deeptesla model to optimize performance and, potentially, reduce training time.
   * Task 3: Get visualization to work on the raspberry pi (currently not able to due to an opencv error).
+
+
+# 7/5/17
+## Last Week
+* [James]
+  * Task 1: Completed Odometry Publishing in RViz
+## Plans for Next Week
+* [James]
+  * Task 1: Work on Gazebo plugin
+  * Task 1: Add camera/sensor for Gazebo model
