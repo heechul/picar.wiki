@@ -81,4 +81,4 @@
 ## Plans for Next Week
 * [James]
   * Task 1: Work on Gazebo plugin
-  * Task 1: Add camera/sensor for Gazebo model
+  * Task 2: Add camera/sensor for Gazebo model
