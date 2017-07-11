@@ -82,8 +82,8 @@
   * Task 1: Create publisher node that takes predicted angles from the trained model using a video and publishes them to the cmd_vel topic. This got the wheels to turn in the RViz simulator.
 ## Plans for Next Week
 * [James]
-  * Task 1: Work on Gazebo plugin
-  * Task 2: Add camera/sensor for Gazebo model
+  * Task 1: Add camera/sensor for Gazebo model
+  * Task 2: Work on OpenCV image conversion in ROS
 * [Michael]
   * Task 1: Get predicted angles from the model using images from the mjpg stream and publish those to cmd_vel.
   * Task 2: Test publishing messages to the picar and getting it to drive autonomously.
