@@ -87,3 +87,14 @@
 * [Michael]
   * Task 1: Get predicted angles from the model using images from the mjpg stream and publish those to cmd_vel.
   * Task 2: Test publishing messages to the picar and getting it to drive autonomously.
+
+
+# 7/17/17
+## Last Week
+* [James]
+  * Task 1: Worked on Video Converter and Stream Converter
+
+## Plans for Next Week:
+* [James]
+  * Task 1: Alter Car Controller for RViz publishing
+  * Task 2: Research RViz Map-making
