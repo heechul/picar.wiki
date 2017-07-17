@@ -93,8 +93,14 @@
 ## Last Week
 * [James]
   * Task 1: Worked on Video Converter and Stream Converter
+* [Michael]
+  * Task 1: Made data collected in Udacity compatible with deeptesla training.
+  * Task 2: Create ROS publisher and non_ROS controller that gets the picar to self-drive.
 
 ## Plans for Next Week:
 * [James]
   * Task 1: Alter Car Controller for RViz publishing
   * Task 2: Research RViz Map-making
+* [Michael]
+  * Task 1: Alter path and/or controllers to improve the car's self-driving.
+  * Task 2: Create controller for Udacity for potentially testing models in that environment.
