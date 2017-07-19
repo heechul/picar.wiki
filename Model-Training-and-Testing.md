@@ -45,5 +45,9 @@ It is also possible to train the model using data collected from the [Udacity Se
 
 	$ python video.py dataset#/png #Replace # with the integer value of the dataset
 
+Note: the python module 'moviepy' is required. It can be installed using pip
+
+        $ pip install moviepy #If this returns a permission denied error, run it again with 'sudo' at the front
+
 This creates a video 'png.mp4' in the folder of the dataset, which should then be renamed to out-mencoder.avi. The final alteration that needs to be made is in the data.csv file. In it, add a row at the top which will be used to label the columns. Namely, the fourth column (column D), should be labeled as 'angle'. The remaining cells can be labeled as the user sees fit, or can even be left blank. As this point, the data collected from Udacity should be usable by deeptesla for training purposes.
 
