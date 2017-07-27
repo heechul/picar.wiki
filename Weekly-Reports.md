@@ -111,8 +111,14 @@
 * [James]
   * Task 1: Working on Stream and Video Driver
   * Task 2: Rviz Training for Datasets #1-4
+* [Michael]
+  * Task 1: Added controller for testing the model in Udacity.
+  * Task 2: Create ROS and non-ROS controllers that implement the DAgger method.
 
 ## Plans for Next Week:
 * [James]
   * Task 1: RViz Stream Driver Mimicing the Actual Car
   * Task 2: Work on Gazebo Track 
+* [Michael]
+  * Task 1: Work on DAgger controllers to improve the car's self-driving.
+  * Task 2: Find other sources for data collection.
