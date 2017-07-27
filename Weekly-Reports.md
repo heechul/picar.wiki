@@ -104,3 +104,15 @@
 * [Michael]
   * Task 1: Alter path and/or controllers to improve the car's self-driving.
   * Task 2: Create controller for Udacity for potentially testing models in that environment.
+
+
+# 7/27/17
+## Last Week:
+* [James]
+  * Task 1: Working on Stream and Video Driver
+  * Task 2: Rviz Training for Datasets #1-4
+
+## Plans for Next Week:
+* [James]
+  * Task 1: RViz Stream Driver Mimicing the Actual Car
+  * Task 2: Work on Gazebo Track 
