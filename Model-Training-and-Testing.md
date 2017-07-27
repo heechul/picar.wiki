@@ -47,14 +47,14 @@ It is also possible to train the model using data collected from the [Udacity Se
 
 Note: the python module 'moviepy' is required. It can be installed using pip
 
-        $ pip install moviepy #If this returns a permission denied error, run it again with 'sudo' at the front
+	$ pip install moviepy #If this returns a permission denied error, run it again with 'sudo' at the front
 
 This creates a video 'png.mp4' in the folder of the dataset, which should then be renamed to out-mencoder.avi. The final alteration that needs to be made is in the data.csv file. In it, add a row at the top which will be used to label the columns. Namely, the fourth column (column D), should be labeled as 'angle'. The remaining cells can be labeled as the user sees fit, or can even be left blank. As this point, the data collected from Udacity should be usable by deeptesla for training purposes.
 
 ###Testing the model with the Udacity Simulator
 The trained model can also be tested in the Udacity simulator using the (drive.py)[https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/drive.py] file that is also from the Udacity Behavioral Cloning Project. The file did have to be changed, though, so that it would open and get the predicted angles from the tensorflow model, instead of a Keras model. To test the model, open the Udacity simulator and start it in Autonomous mode. Then, from the deeptesta-directory folder, run the command:
 
-       $ python drive.py
+	$ python drive.py
 
 It should then connect to the simulator and the car should start self-driving and the model's performance can be tested.
 
