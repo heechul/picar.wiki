@@ -118,7 +118,8 @@
 ## Plans for Next Week:
 * [James]
   * Task 1: RViz Stream Driver Mimicing the Actual Car
-  * Task 2: Work on Gazebo Track 
+  * Task 2: Path Planning
+  * Task 3: ROS Report 
 * [Michael]
   * Task 1: Work on DAgger controllers to improve the car's self-driving.
   * Task 2: Find other sources for data collection.
