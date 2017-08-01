@@ -22,7 +22,7 @@ The following commands can be used to set up a catkin workspace and download the
 
 
 #### Opening the Car Model
-     $ roslaunch car_model display.launch
+     $ roslaunch car_model twist_driver.launch
 This will open the car_model in RViz, allowing you to move the car using the teleop_twist_keyboard.
 <br></br>
 
