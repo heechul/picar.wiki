@@ -1,5 +1,7 @@
 ## Setting Up the Picar Repository on Your Computer
 #### Preparations
+(It is assumed that ROS Kinetic and all other necessary programs are installed on the user's computer.)
+
 The following commands can be used to set up a catkin workspace and download the Git repository to your local Ubuntu machine.
 
      $ mkdir -p ~/catkin_ws/src
