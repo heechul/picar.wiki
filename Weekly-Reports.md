@@ -129,3 +129,6 @@
 * [James]
   * Task 1: Updated Gazebo Car Model
   * Task 2: Researched path-planning and map-making for final report
+* [Michael]
+  * Task 1: Added frame number and state variable value to video.
+  * Task 2: Got video of the car driving on the track and in the hall.
