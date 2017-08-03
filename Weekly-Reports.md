@@ -123,3 +123,9 @@
 * [Michael]
   * Task 1: Work on DAgger controllers to improve the car's self-driving.
   * Task 2: Find other sources for data collection.
+
+# 8/03/17
+## Last Week:
+* [James]
+  * Task 1: Updated Gazebo Car Model
+  * Task 2: Researched path-planning and map-making for final report
