@@ -40,6 +40,25 @@ Each video has an overlay that can be used to evaluate model performance and con
 * Two steering wheel images, one represents the actual steering angle and the other represents the angle predicted by the model. The second is also colored to show how close it is to the actual steering angle (green = close to actual, red = far from actual).
 * A graph depicting the actual and predicted steering angles.
 
+The model can then be tested in a real world scenario by using the command:
+
+     $ python controller.py
+
+This will make the car drive autonomously at a set speed. The car can then be stopped by sending an interruption signal (Ctrl-C on the keyboard). 
+Note: a state variable is used to estimate the current angle of the car and determine if any turns should occur. As such, it may be inaccurate at times which may result in decreased model performance.
+
+###Training with Dataset Aggregation (DAgger)[https://arxiv.org/abs/1011.0686]
+The model can be further trained using Dataset Aggregation, or DAgger for short. This is done by running the command:
+
+     $ python dagger.py
+
+This acts in a manner similar to controller.py, but gives the option for the user to control the steering and speed. All speed inputs from the user will be accepted, but any angle inputs may not be accepted and the car may choose the model's angle instead (the decision is dependent on a random value being greater than another value determined by the user).
+After the program is finished, the data from the run is stored in the datasets directory under a folder called 'dataset_dagger' which contains two files:
+* dagger.mp4: This is the video file of the run itself. It also contains the frame number and value of the state variable in the top left corner. 
+* data.csv: In addition to the frame number, this also contains the model's angle, the expert's angle, the angle randomly chosen and the value of the state variable.
+The run can then be used for further training by renaming dataset_dagger to "dataset#", where # is an integer value, and dagger.mp4 to 'out-mencoder.avi'. 
+Note: After each run, the contents of dataset_dagger are overwritten, so the a run's data must be saved before the next run or else it will be lost.
+
 ### Training with the Udacity Self-Driving Car Simulator
 It is also possible to train the model using data collected from the [Udacity Self-Driving Car Simulator](https://github.com/udacity/self-driving-car-sim). To do this, create a new dataset in the datasets directory (preferably using the naming convention dataset#, where # is an integer value) and use it for storing the data (when prompted by Udacity, navigate to and select the folder you just created). Once the data has been collected, the new dataset should have a directory labeled 'IMG' that contains the frames of the car driving and a file driving_log.csv that contains various statistics about the car's performance. In order to use these with deeptesla, a video must be created from the images in the IMG file. We use [video.py](https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/video.py) from [Udacity's Behavioral Cloning project](https://github.com/udacity/CarND-Behavioral-Cloning-P3), but modify it to create a video compatible with deeptesla (unmodified, the created video would not work with deeptesla). Furthermore, we rename the IMG folder to 'png' and driving_log.csv to 'data.csv'. From the datasets directory, a video can be created with the following command:
 
