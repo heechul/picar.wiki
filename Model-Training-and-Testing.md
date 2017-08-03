@@ -47,8 +47,8 @@ The model can then be tested in a real world scenario by using the command:
 This will make the car drive autonomously at a set speed. The car can then be stopped by sending an interruption signal (Ctrl-C on the keyboard). 
 Note: a state variable is used to estimate the current angle of the car and determine if any turns should occur. As such, it may be inaccurate at times which may result in decreased model performance.
 
-### Training with Dataset Aggregation (DAgger)[https://arxiv.org/abs/1011.0686]
-The model can be further trained using Dataset Aggregation, or DAgger for short. This is done by running the command:
+### Training with Dataset Aggregation
+The model can be further trained using [Dataset Aggregation](https://arxiv.org/abs/1011.0686), or DAgger for short. This is done by running the command:
 
      $ python dagger.py
 
