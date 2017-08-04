@@ -38,30 +38,3 @@ _Open a new terminal window, and navigate into the picar directory._
 
      $ rosrun teleop_twist_keyboard teleop_twist_keyboard.py
 Follow the instructions that appear in the console 
-
-<br></br> <br></br> <br></br> 
-
-
-## Useful ROS Commands
-     $ roscore
-activates a ROS master node (This is necessary for the teleop_twist_keyboard to run but not for RViz or Gazebo.)
-<br></br>
-
-     $ roscd _packageName_
-navigate into the _packageName_ directory
-<br></br>
-
-     $ rospack find _packageName_
-find a ROS package within the workspace
-<br></br>
-
-     $ rosnode
-displays a list of commands for printing information about ROS Nodes
-<br></br>
-
-     $ rostopic
-displays a list of commands for printing information about ROS Topics
-<br></br>
-
-     $ rosrun rqt_graph rqt_graph
-a convenient GUI tool for visualizing the active ROS nodes, publishers and subscribers
