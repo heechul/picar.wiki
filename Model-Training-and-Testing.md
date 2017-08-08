@@ -1,3 +1,5 @@
+This page shows how to train a model for a self-driving car and how to test the performance of a trained model in both simulated and real-world environments.
+
 ## Model Training
 For training the model, we use deeptesla (github link can be found on the main wiki page).
 #### Selecting Data
@@ -20,7 +22,12 @@ Once the data is set, the model can be trained by running:
      $ python train.py
 
 While training two loss values, train loss and val loss, are displayed every ten training steps and show the loss from the training and validation data, respectively. 
-Every 100 training steps, the model is saved as a ckpt file which can be found in the models/ directory.
+It is recommended to train the model on a system with a Nvidia GPU so that Tensorflow with GPU support is used. If GPU supported Tensorflow is not already on the system, it can be installed using: 
+
+     $ pip install tensorflow-gpu     
+
+This significantly reduces the amount of time it takes to train the model. Then, after the model is trained, copy the directory the model was saved in back to the Raspberry Pi.
+After every 100 training steps, the trained model is stored in a directory whose name is determined by the save_dir variable in params.py. For example, if save_dir = os.path.abspath('models') then the model will be stored in a directory called 'models' under the deeptesla-directory folder. This folder is also used to access the model, and can be changed to test different models. To do this, simply set save_dir = os.path.abspath(<model_folder>) where <model_folder> is the name of the directory where the model was saved.
 
 ## Model Testing
 A visualization of model performance is also possible with deeptesla (Note: OpenCV 3+ is required for this).
@@ -65,12 +72,14 @@ The car self-driving a custom made track
 
 ![Track Gif](https://github.com/heechul/picar/raw/master/videos/Track.gif)
 
+Model: [TrackModel](https://github.com/heechul/picar/tree/master/deeptesla-directory/TrackModel)
 Video Source: [https://github.com/heechul/picar/tree/master/videos/Track2.mp4](https://github.com/heechul/picar/tree/master/videos/Track2.mp4)
 
 The car self-driving in a hallway
 
 ![Hall Gif](https://github.com/heechul/picar/raw/master/videos/Hall.gif) 
 
+Model: [HallModel](https://github.com/heechul/picar/tree/master/deeptesla-directory/HallModel)
 Video Source: [https://github.com/heechul/picar/tree/master/videos/Hall1.mp4](https://github.com/heechul/picar/tree/master/videos/Hall1.mp4)
 
 ### Training with the Udacity Self-Driving Car Simulator
@@ -78,14 +87,14 @@ It is also possible to train the model using data collected from the [Udacity Se
 
 	$ python video.py dataset#/png #Replace # with the integer value of the dataset
 
-Note: the python module 'moviepy' is required. It can be installed using pip
+Note: the python module 'moviepy' is required. It can be installed using pip:
 
 	$ pip install moviepy #If this returns a permission denied error, run it again with 'sudo' at the front
 
-This creates a video 'png.mp4' in the folder of the dataset, which should then be renamed to out-mencoder.avi. The final alteration that needs to be made is in the data.csv file. In it, add a row at the top which will be used to label the columns. Namely, the fourth column (column D), should be labeled as 'angle'. The remaining cells can be labeled as the user sees fit, or can even be left blank. As this point, the data collected from Udacity should be usable by deeptesla for training purposes.
+This creates a video 'png.mp4' in the folder of the dataset, which should then be renamed to 'out-mencoder.avi'. The final alteration that needs to be made is in the data.csv file. In it, add a row at the top which will be used to label the columns. Namely, the fourth column (column D), should be labeled as 'angle'. The remaining cells can be labeled as the user sees fit, or can even be left blank. As this point, the data collected from Udacity should be usable by deeptesla for training purposes.
 
 ###Testing the model with the Udacity Simulator
-The trained model can also be tested in the Udacity simulator using the (drive.py)[https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/drive.py] file that is also from the Udacity Behavioral Cloning Project. The file did have to be changed, though, so that it would open and get the predicted angles from the tensorflow model, instead of a Keras model. To test the model, open the Udacity simulator and start it in Autonomous mode. Then, from the deeptesta-directory folder, run the command:
+The trained model can also be tested in the Udacity simulator using the (drive.py)[https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/drive.py] file that is also from the Udacity Behavioral Cloning Project. The file was modified so that it would open and get the predicted angles from the tensorflow model, instead of a Keras model. To test the model, open the Udacity simulator and start it in Autonomous mode. Then, from the deeptesta-directory folder, run the command:
 
 	$ python drive.py
 
