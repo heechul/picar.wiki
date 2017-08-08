@@ -65,13 +65,13 @@ The car self-driving a custom made track
 
 ![Track Gif](https://github.com/heechul/picar/raw/master/videos/Track.gif)
 
-Source: [https://github.com/heechul/picar/tree/master/videos/Track2.mp4](https://github.com/heechul/picar/tree/master/videos/Track2.mp4)
+Video Source: [https://github.com/heechul/picar/tree/master/videos/Track2.mp4](https://github.com/heechul/picar/tree/master/videos/Track2.mp4)
 
 The car self-driving in a hallway
 
 ![Hall Gif](https://github.com/heechul/picar/raw/master/videos/Hall.gif) 
 
-Source: [https://github.com/heechul/picar/tree/master/videos/Hall1.mp4](https://github.com/heechul/picar/tree/master/videos/Hall1.mp4)
+Video Source: [https://github.com/heechul/picar/tree/master/videos/Hall1.mp4](https://github.com/heechul/picar/tree/master/videos/Hall1.mp4)
 
 ### Training with the Udacity Self-Driving Car Simulator
 It is also possible to train the model using data collected from the [Udacity Self-Driving Car Simulator](https://github.com/udacity/self-driving-car-sim). To do this, create a new dataset in the datasets directory (preferably using the naming convention dataset#, where # is an integer value) and use it for storing the data (when prompted by Udacity, navigate to and select the folder you just created). Once the data has been collected, the new dataset should have a directory labeled 'IMG' that contains the frames of the car driving and a file driving_log.csv that contains various statistics about the car's performance. In order to use these with deeptesla, a video must be created from the images in the IMG file. We use [video.py](https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/video.py) from [Udacity's Behavioral Cloning project](https://github.com/udacity/CarND-Behavioral-Cloning-P3), but modify it to create a video compatible with deeptesla (unmodified, the created video would not work with deeptesla). Furthermore, we rename the IMG folder to 'png' and driving_log.csv to 'data.csv'. From the datasets directory, a video can be created with the following command:
