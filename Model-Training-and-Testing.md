@@ -2,10 +2,12 @@ This page shows how to train a model for a self-driving car and how to test the 
 
 ## Model Training
 For training the model, we use deeptesla (github link can be found on the main wiki page).
+
 #### Selecting Data
 If not correct, the path used for accessing the datasets can be changed in the params.py file:
 
     $ data_dir = ... #Replace ... with the path to the datasets directory
+
 This must also be done for the maximum steering angle of the car to ensure all values are accurate:
     
     $ maxAngle = _ #Replace _ with the maximum steering angle
@@ -31,7 +33,8 @@ This significantly reduces the amount of time it takes to train the model. Then,
 
 ## Model Testing
 A visualization of model performance is also possible with deeptesla (Note: OpenCV 3+ is required for this).
-#### Selecting videos
+
+#### Visualization
 Similar to training the model, the specific videos that will be used to test the model must be selected first. This can be done in the run.py file by modifying the line:
 
      $ epoch_ids = [...] #Replace ... with dataset numbers
@@ -39,6 +42,7 @@ Similar to training the model, the specific videos that will be used to test the
 Once the videos have been selected, the visualization can be performed by running:
 
      $ python run.py
+
 This creates a video for each dataset selected, all of which can be found in the output/ directory.
 
 Each video has an overlay that can be used to evaluate model performance and contains the following elements:
@@ -47,6 +51,7 @@ Each video has an overlay that can be used to evaluate model performance and con
 * Two steering wheel images, one represents the actual steering angle and the other represents the angle predicted by the model. The second is also colored to show how close it is to the actual steering angle (green = close to actual, red = far from actual).
 * A graph depicting the actual and predicted steering angles.
 
+#### Real World Testing
 The model can also be tested in real world scenarios, but requires Tensorflow to be installed on the Raspberry Pi. One way to do this is to install it using the pip command:
 
      $ pip install tensorflow
@@ -57,7 +62,7 @@ The model can then be tested by using the command:
 
      $ python controller.py
 
-This will make the car drive autonomously at a set speed. The car can then be stopped by sending an interruption signal (Ctrl-C on the keyboard). 
+This will make the car drive autonomously at a set speed. The car can be stopped by sending an interruption signal (Ctrl-C on the keyboard). 
 
 Note: a -1 to 1 state variable that increments/decrements in eighths (-.125, 0, .125, .25, ...) is used to estimate the current angle of the car and determine if any turns should occur. A positive value represents a left turn, a negative value represents a right turn, and 0 is the center position. As such, it may be inaccurate at times which may result in decreased model performance.
 
@@ -90,7 +95,7 @@ Model: [HallModel](https://github.com/heechul/picar/tree/master/deeptesla-direct
 Video Source: [https://github.com/heechul/picar/tree/master/videos/Hall1.mp4](https://github.com/heechul/picar/tree/master/videos/Hall1.mp4)
 
 ### Training with the Udacity Self-Driving Car Simulator
-It is also possible to train the model using data collected from the [Udacity Self-Driving Car Simulator](https://github.com/udacity/self-driving-car-sim). To do this, create a new dataset in the datasets directory (preferably using the naming convention dataset#, where # is an integer value) and use it for storing the data (when prompted by Udacity, navigate to and select the folder you just created). Once the data has been collected, the new dataset should have a directory labeled 'IMG' that contains the frames of the car driving and a file driving_log.csv that contains various statistics about the car's performance. In order to use these with deeptesla, a video must be created from the images in the IMG file. We use [video.py](https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/video.py) from [Udacity's Behavioral Cloning project](https://github.com/udacity/CarND-Behavioral-Cloning-P3), but modify it to create a video compatible with deeptesla (unmodified, the created video would not work with deeptesla). Furthermore, we rename the IMG folder to 'png' and driving_log.csv to 'data.csv'. From the datasets directory, a video can be created with the following command:
+It is also possible to train the model using data collected from the [Udacity Self-Driving Car Simulator](https://github.com/udacity/self-driving-car-sim). To do this, create a new dataset in the datasets directory (preferably using the naming convention dataset#, where # is an integer value) and use it for storing the data (when prompted by Udacity, navigate to and select the folder you just created). Once the data has been collected, the new dataset should have a directory labeled 'IMG' that contains the frames of the car driving and a file driving_log.csv that contains various statistics about the car's performance. In order to use these with deeptesla, a video must be created from the images in the IMG file. First, we rename the IMG folder to 'png' and driving_log.csv to 'data.csv'. We then use [video.py](https://github.com/udacity/CarND-Behavioral-Cloning-P3/blob/master/video.py) from [Udacity's Behavioral Cloning project](https://github.com/udacity/CarND-Behavioral-Cloning-P3), but modify it to create a video compatible with deeptesla (unmodified, the created video would not work with deeptesla). From the datasets directory, a video can be created with the following command:
 
 	$ python video.py dataset#/png #Replace # with the integer value of the dataset
 
@@ -105,4 +110,24 @@ The trained model can also be tested in the Udacity simulator using the (drive.p
 
 	$ python drive.py
 
-It should then connect to the simulator and the car should start self-driving and the model's performance can be tested.
+It should then connect to the simulator and the car should start self-driving. The model's performance can then be tested as the car drives around the track.
+
+## Future Work
+
+#### Real World ROS Controller
+An experimental controller for testing models in the real world using ROS can be used by running the command:
+
+	$ python daggerROS.py
+
+However, it is not currently optimal for use for a few reasons:
+* The turning of the car's wheels differs from the non-ROS commands used to turn the car. Therefore, the car may drive in an undesirable fashion.
+* Rather than getting the frame fed to the model directly from the car's camera, it gets it from the stream that starts when picar_base is launched (see the Web-based control and video streaming (w/ ROS) section on the main wiki page).
+
+In the future, this could be rectified so that the ROS controller can drive the car as similarly as possible to the non-ROS controller.
+
+#### Keras Model Testing
+It is possible to train an initial Keras model, from the picar/ directory, with the command:
+
+	$ python kerasModel.py
+
+However, there is currently no way to test the performance of the model. Simulated or real world environments could be used to not only test the model, but also compare it to a deeptesla model trained in the same environment.
