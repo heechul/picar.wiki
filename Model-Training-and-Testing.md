@@ -112,7 +112,15 @@ The trained model can also be tested in the Udacity simulator using the (drive.p
 
 It should then connect to the simulator and the car should start self-driving. The model's performance can then be tested as the car drives around the track.
 
+## Challenges
+
+#### Precise Angle Control
+The most notable problem that was encountered in this project was the lack of precise angle control, as the car had a DC motor. As a result, we were unable to precisely control the angle of the car and had to rely on the angle estimate state variable to be accurate. This also meant that there was no way to center the wheels of the car to a 0 degree angle. As such, the wheels had to be centered manually before each run so that the state variable was correct at the beginning of each run.
+
 ## Future Work
+
+#### Car Hardware
+As stated above, the biggest issue in this project was the lack of precise angle control due to the hardware of the car. A car with a more precise motor (stepper, servo, etc.) would be more preferred as they would allow for better control of the car and, therefore, better testing of model performance.
 
 #### Real World ROS Controller
 An experimental controller for testing models in the real world using ROS can be used by running the command:
