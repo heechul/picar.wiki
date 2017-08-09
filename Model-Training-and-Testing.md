@@ -43,9 +43,9 @@ Once the videos have been selected, the visualization can be performed by runnin
 
      $ python run.py
 
-This creates a video for each dataset selected, all of which can be found in the output/ directory.
+This creates a 1280x720 video copy of out-mencoder.avi, named out-mencoder2.avi, for each dataset selected. These copies are then used to create a visual representation of the model's performance. These visualizations can be found in the output/ folder.
 
-Each video has an overlay that can be used to evaluate model performance and contains the following elements:
+Each visualization video has an overlay that can be used to evaluate model performance and contains the following elements:
 * A section that displays various statistics. Currently, it displays the actual and predicted steering angles, the model's error, average error and standard deviation and the time that is takes for the angle to be calculated (in ms).
      * Note: the error, average error, and standard deviation shown are all relative to the maximum steering angle of the car.
 * Two steering wheel images, one represents the actual steering angle and the other represents the angle predicted by the model. The second is also colored to show how close it is to the actual steering angle (green = close to actual, red = far from actual).
