@@ -21,13 +21,13 @@ Once the data is set, the model can be trained by running:
 
      $ python train.py
 
-While training two loss values, train loss and val loss, are displayed every ten training steps and show the loss from the training and validation data, respectively. 
-It is recommended to train the model on a system with a Nvidia GPU so that Tensorflow with GPU support is used. If GPU supported Tensorflow is not already on the system, it can be installed using: 
+While training two loss values, train loss and val loss, are displayed every ten training steps and show the loss from the training and validation data, respectively. After every 100 training steps, the trained model is saved in a directory whose name is determined by the save_dir variable in params.py. For example, if save_dir = os.path.abspath('models') then the model will be stored in a directory called 'models' under the deeptesla-directory folder. This folder is also used to access the model, and can be changed to test different models. To do this, simply set save_dir = os.path.abspath(<model_folder>) where <model_folder> is the name of the directory where the model was saved.
+
+It is recommended to train the model on a system with a Nvidia GPU so that Tensorflow with GPU support is used. If GPU supported Tensorflow is not already on the system, it can be installed using pip: 
 
      $ pip install tensorflow-gpu     
 
 This significantly reduces the amount of time it takes to train the model. Then, after the model is trained, copy the directory the model was saved in back to the Raspberry Pi.
-After every 100 training steps, the trained model is stored in a directory whose name is determined by the save_dir variable in params.py. For example, if save_dir = os.path.abspath('models') then the model will be stored in a directory called 'models' under the deeptesla-directory folder. This folder is also used to access the model, and can be changed to test different models. To do this, simply set save_dir = os.path.abspath(<model_folder>) where <model_folder> is the name of the directory where the model was saved.
 
 ## Model Testing
 A visualization of model performance is also possible with deeptesla (Note: OpenCV 3+ is required for this).
@@ -47,12 +47,19 @@ Each video has an overlay that can be used to evaluate model performance and con
 * Two steering wheel images, one represents the actual steering angle and the other represents the angle predicted by the model. The second is also colored to show how close it is to the actual steering angle (green = close to actual, red = far from actual).
 * A graph depicting the actual and predicted steering angles.
 
-The model can then be tested in a real world scenario by using the command:
+The model can also be tested in real world scenarios, but requires Tensorflow to be installed on the Raspberry Pi. One way to do this is to install it using the pip command:
+
+     $ pip install tensorflow
+
+If this fails, Tensorflow can also be installed using [Tensorflow on Raspberry Pi](https://github.com/samjabrahams/tensorflow-on-raspberry-pi) and following the instructions on the README.
+
+The model can then be tested by using the command:
 
      $ python controller.py
 
 This will make the car drive autonomously at a set speed. The car can then be stopped by sending an interruption signal (Ctrl-C on the keyboard). 
-Note: a state variable is used to estimate the current angle of the car and determine if any turns should occur. As such, it may be inaccurate at times which may result in decreased model performance.
+
+Note: a -1 to 1 state variable that increments/decrements in eighths (-.125, 0, .125, .25, ...) is used to estimate the current angle of the car and determine if any turns should occur. A positive value represents a left turn, a negative value represents a right turn, and 0 is the center position. As such, it may be inaccurate at times which may result in decreased model performance.
 
 ### Training with Dataset Aggregation
 The model can be further trained using [Dataset Aggregation](https://arxiv.org/abs/1011.0686), or DAgger for short. This is done by running the command:
