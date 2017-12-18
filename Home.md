@@ -1,3 +1,5 @@
+** This page is deprecated **
+
 # Parts
 Complete list: [excel file](https://docs.google.com/spreadsheets/d/1MQ87oQr9L5UGiyn7mGLbHQ4aPoBG_XnHZZKDkzNgQ8M/edit#gid=0)
 * RC Car body, $74
